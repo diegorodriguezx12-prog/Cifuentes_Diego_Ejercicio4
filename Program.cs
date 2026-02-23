@@ -38,3 +38,70 @@ else if (usuarios < 0)
 
 string severidad = "Baja";
 string respuesta = "Monitoreo preventivo";
+switch (tipoIncidente)
+{
+    case 1: // Malware
+        if (activo == 2 || activo == 3) // Servidor o Base de Datos
+        {
+            if (persistencia == "S" || persistencia == "s")
+            {
+                severidad = "Critica";
+                respuesta = "Aislamiento inmediato y analisis forense";
+            }
+            else
+            {
+                severidad = "Alta";
+                respuesta = "Limpieza de sistema y cambio de credenciales";
+            }
+        }
+        else
+        {
+            severidad = "Media";
+            respuesta = "Escaneo de antivirus y revision de logs";
+        }
+        break;
+
+    case 4:
+        if (datos == 4)
+        {
+            severidad = "Critica";
+            respuesta = "Notificacion legal y bloqueo de cuentas afectadas";
+        }
+        else if (datos == 3)
+        {
+            severidad = "Alta";
+            respuesta = "Auditoria de permisos y cambio de politicas";
+        }
+        break;
+
+    case 3:
+        if (activo == 4) 
+        {
+            severidad = "Alta";
+            respuesta = "Reconfiguracion de Firewall y VPN";
+        }
+        else
+        {
+            severidad = "Media";
+            respuesta = "Revocacion de acceso y revision de cuentas";
+        }
+        break;
+
+    default:
+        if (usuarios > 50)
+        {
+            severidad = "Media";
+            respuesta = "Capacitacion de usuarios y reseteo de contraseñas masivo";
+        }
+        else
+        {
+            severidad = "Baja";
+            respuesta = "Bloqueo de remitente y alerta de seguridad";
+        }
+        break;
+}
+
+if (usuarios > 500 && severidad != "Critica")
+{
+    severidad = "Alta";
+}
