@@ -105,3 +105,8 @@ if (usuarios > 500 && severidad != "Critica")
 {
     severidad = "Alta";
 }
+Console.WriteLine("-------------------------------------------");
+Console.WriteLine("RESUMEN DEL INCIDENTE");
+Console.WriteLine("Severidad final: " + severidad);
+Console.WriteLine("Respuesta sugerida: " + respuesta);
+Console.WriteLine("-------------------------------------------");
